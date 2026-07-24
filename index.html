@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>80台プロジェクト PUTTING</title>
+<style>
+:root{
+  --bg:#0b1220; --panel:#111827; --panel2:#172033; --line:#334155;
+  --text:#f8fafc; --muted:#94a3b8; --green:#22c55e; --blue:#38bdf8;
+  --amber:#f59e0b; --red:#ef4444;
+}
+*{box-sizing:border-box}
+body{
+  margin:0; min-height:100vh; color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans JP",sans-serif;
+  background:linear-gradient(180deg,#08111f,#111827);
+}
+header{
+  position:sticky;top:0;z-index:10;
+  padding:15px 16px 12px;background:rgba(11,18,32,.96);
+  backdrop-filter:blur(10px);border-bottom:1px solid var(--line)
+}
+h1{font-size:21px;margin:0}
+.sub{color:var(--muted);font-size:12px;margin-top:4px}
+nav{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+button{font:inherit;border:0;border-radius:12px;cursor:pointer}
+.nav{
+  padding:11px 6px;background:#1e293b;color:#cbd5e1;border:1px solid #334155;font-weight:800
+}
+.nav.active{background:var(--green);color:#052e16;border-color:var(--green)}
+main{max-width:860px;margin:auto;padding:15px 14px 90px}
+.page{display:none}.page.active{display:block}
+.hero,.card{
+  background:linear-gradient(145deg,#141e30,#0f172a);
+  border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:12px
+}
+.hero h2,.card h3{margin:0 0 7px}
+.hero p{margin:0;color:#cbd5e1;line-height:1.55}
+.big{
+  margin:12px 0;padding:14px;border-radius:15px;background:#052e16;
+  border:1px solid #166534;color:#dcfce7;font-weight:900;line-height:1.5
+}
+.grid{display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:720px){.grid.two{grid-template-columns:1fr 1fr}}
+.meta{font-size:12px;color:var(--muted);margin-bottom:9px}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.tag{font-size:12px;padding:6px 9px;border-radius:999px;background:#1e293b;border:1px solid #334155}
+.checks{display:grid;gap:7px;margin:10px 0}
+.check{
+  display:flex;align-items:center;gap:10px;padding:10px;
+  border:1px solid #273449;border-radius:12px;background:#0b1220
+}
+.check input{width:20px;height:20px;accent-color:var(--green)}
+.counter{display:grid;grid-template-columns:1fr 46px 46px;gap:9px;align-items:center;margin-top:10px}
+.countbox{background:#0b1220;border:1px solid #334155;border-radius:13px;padding:10px}
+.num{font-size:27px;font-weight:900}.tiny{font-size:12px;color:var(--muted)}
+.round{width:46px;height:46px;background:#1e293b;color:white;border:1px solid #475569;font-size:24px;font-weight:900}
+.round.plus{background:var(--green);color:#052e16}
+.metric{display:grid;grid-template-columns:1fr 78px auto;gap:8px;align-items:center;margin:8px 0}
+input[type=number],select,textarea{
+  background:#0b1220;color:white;border:1px solid #475569;border-radius:10px;padding:9px;font:inherit
+}
+input[type=number]{width:78px;text-align:center}
+textarea{width:100%;min-height:82px;resize:vertical;margin-top:10px}
+.result{padding:11px;margin-top:9px;background:#0b1220;border:1px solid #273449;border-radius:12px}
+.action{width:100%;padding:13px;margin-top:10px;background:var(--blue);color:#082f49;font-weight:900}
+.action.green{background:var(--green);color:#052e16}
+.action.gray{background:#1e293b;color:#e2e8f0;border:1px solid #475569}
+.action.amber{background:var(--amber);color:#422006}
+.coach{
+  padding:16px;background:linear-gradient(145deg,#052e16,#0f251d);
+  border:1px solid #166534;border-radius:18px;margin-top:12px
+}
+.coach h3{margin:0 0 9px;color:#bbf7d0}
+.coach .mainmsg{font-size:17px;font-weight:900;line-height:1.55}
+.coach ul{padding-left:20px;margin:10px 0 0;line-height:1.65;color:#dcfce7}
+.history{padding:12px;background:#0b1220;border:1px solid #334155;border-radius:14px;margin:9px 0}
+.score{font-weight:900;color:#86efac}
+.footer{
+ position:fixed;bottom:0;left:0;right:0;background:rgba(11,18,32,.97);
+ border-top:1px solid #334155;text-align:center;padding:9px 12px calc(9px + env(safe-area-inset-bottom));
+ color:#94a3b8;font-size:11px
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>⛳ 80台プロジェクト｜PUTTING</h1>
+  <div class="sub">HOME PRACTICE / 最大5m / 再現性を育てる</div>
+  <nav>
+    <button class="nav active" data-page="practice">練習</button>
+    <button class="nav" data-page="review">レビュー</button>
+    <button class="nav" data-page="history">履歴</button>
+  </nav>
+</header>
+
+<main>
+<section id="practice" class="page active">
+  <div class="hero">
+    <h2>今日のテーマ</h2>
+    <p>入れることだけを追わない。<b>同じストロークを繰り返せた結果として入る</b>状態を作る。</p>
+  </div>
+
+  <div class="big">重心は感じる。ヘッドは監視しない。</div>
+
+  <div class="card">
+    <h3>① ルーティン｜毎回同じ入口を作る</h3>
+    <div class="meta">10回｜技術を考える前に心と感覚を整える</div>
+    <div class="checks">
+      <label class="check"><input type="checkbox">目を閉じて一呼吸</label>
+      <label class="check"><input type="checkbox">止めたい位置を決める</label>
+      <label class="check"><input type="checkbox">止めたい位置から逆素振りして振り幅・タッチを思い出す</label>
+      <label class="check"><input type="checkbox">下から見る感覚でボール位置・ターゲットを確認</label>
+      <label class="check"><input type="checkbox">アドレスに入ったら迷わずストローク</label>
+    </div>
+    <div class="big">整える → 逆素振り → 下から確認 → 打つ。</div>
+    <div class="counter">
+      <div class="countbox"><div class="num" id="routine">0</div><div class="tiny">/ 10回</div></div>
+      <button class="round" onclick="count('routine',-1,10)">−</button>
+      <button class="round plus" onclick="count('routine',1,10)">＋</button>
+    </div>
+  </div>
+
+  <div class="grid two">
+    <div class="card">
+      <h3>② パッティングミラー</h3>
+      <div class="meta">基準確認｜10球</div>
+      <div class="checks">
+        <label class="check"><input type="checkbox">目線・頭の位置</label>
+        <label class="check"><input type="checkbox">フェース向き</label>
+        <label class="check"><input type="checkbox">肩の向き</label>
+        <label class="check"><input type="checkbox">両脇は軽く締める</label>
+        <label class="check"><input type="checkbox">ヘッド軌道を作らない</label>
+      </div>
+      <div class="big">確認したら、ヘッドを見張らない。</div>
+      <div class="counter">
+        <div class="countbox"><div class="num" id="mirror">0</div><div class="tiny">/ 10球</div></div>
+        <button class="round" onclick="count('mirror',-1,10)">−</button>
+        <button class="round plus" onclick="count('mirror',1,10)">＋</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>③ ストローク作り</h3>
+      <div class="meta">15球｜カップイン不要</div>
+      <div class="tags">
+        <span class="tag">胸郭で運ぶ</span>
+        <span class="tag">シャフトと身体を同調</span>
+        <span class="tag">DWの重心</span>
+        <span class="tag">ブランコ</span>
+      </div>
+      <div class="checks">
+        <label class="check"><input type="checkbox">胸郭の動きでスタート</label>
+        <label class="check"><input type="checkbox">手でヘッドを操作しなかった</label>
+        <label class="check"><input type="checkbox">フォローで左脇の一体感を維持</label>
+      </div>
+      <div class="counter">
+        <div class="countbox"><div class="num" id="stroke">0</div><div class="tiny">/ 15球</div></div>
+        <button class="round" onclick="count('stroke',-1,15)">−</button>
+        <button class="round plus" onclick="count('stroke',1,15)">＋</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>④ 1m｜作業にする</h3>
+      <div class="meta">20球｜ショートパット</div>
+      <div class="metric"><span>カップイン</span><input id="oneMade" type="number" min="0" max="20" value="0"><span>/20</span></div>
+      <div class="metric"><span>緩まず振れた</span><input id="oneSolid" type="number" min="0" max="20" value="0"><span>/20</span></div>
+      <div class="metric"><span>狙った出球</span><input id="oneStart" type="number" min="0" max="20" value="0"><span>/20</span></div>
+      <div class="result" id="oneRes"></div>
+    </div>
+
+    <div class="card">
+      <h3>⑤ 2.4m｜同じ球足</h3>
+      <div class="meta">20球｜方向＋タッチ</div>
+      <div class="metric"><span>カップイン</span><input id="twoMade" type="number" min="0" max="20" value="0"><span>/20</span></div>
+      <div class="metric"><span>ショート</span><input id="twoShort" type="number" min="0" max="20" value="0"><span>球</span></div>
+      <div class="metric"><span>適正タッチ</span><input id="twoGood" type="number" min="0" max="20" value="0"><span>球</span></div>
+      <div class="metric"><span>オーバー</span><input id="twoOver" type="number" min="0" max="20" value="0"><span>球</span></div>
+      <div class="result" id="twoRes"></div>
+    </div>
+
+    <div class="card">
+      <h3>⑥ 5m｜距離感</h3>
+      <div class="meta">10球｜家マット最長距離</div>
+      <div class="metric"><span>50cm以内</span><input id="five50" type="number" min="0" max="10" value="0"><span>/10</span></div>
+      <div class="metric"><span>1m以内</span><input id="five100" type="number" min="0" max="10" value="0"><span>/10</span></div>
+      <div class="metric"><span>ショート</span><input id="fiveShort" type="number" min="0" max="10" value="0"><span>球</span></div>
+      <div class="result" id="fiveRes"></div>
+    </div>
+
+    <div class="card">
+      <h3>⑦ 今日の感覚</h3>
+      <div class="metric"><span>胸郭</span><select id="chest"><option>○</option><option>△</option><option>×</option></select><span></span></div>
+      <div class="metric"><span>重心</span><select id="cog"><option>○</option><option>△</option><option>×</option></select><span></span></div>
+      <div class="metric"><span>ブランコ</span><select id="pend"><option>○</option><option>△</option><option>×</option></select><span></span></div>
+      <div class="metric"><span>緩みなし</span><select id="decel"><option>○</option><option>△</option><option>×</option></select><span></span></div>
+      <textarea id="note" placeholder="今日の気づき（任意）"></textarea>
+    </div>
+  </div>
+
+  <button class="action green" onclick="finishPractice()">練習終了 → 改善コメントを見る</button>
+</section>
+
+<section id="review" class="page">
+  <div class="hero">
+    <h2>今日のレビュー</h2>
+    <p>数字と自己評価から、次回の重点を1〜2個に絞る。</p>
+  </div>
+  <div id="reviewBox" class="coach">
+    <h3>COACH COMMENT</h3>
+    <div class="mainmsg">まだ今日の練習結果がありません。</div>
+  </div>
+  <button class="action green" onclick="savePractice()">この結果を履歴に保存</button>
+  <button class="action gray" onclick="go('practice')">練習画面へ戻る</button>
+</section>
+
+<section id="history" class="page">
+  <div class="hero">
+    <h2>練習履歴</h2>
+    <p>「入った数」だけでなく、緩み・出球・距離感の変化を見る。</p>
+  </div>
+  <div id="historyList"></div>
+  <button class="action amber" onclick="clearHistory()">履歴をすべて削除</button>
+</section>
+</main>
+
+<div class="footer">入力・履歴はこのブラウザ内に保存されます</div>
+
+<script>
+const fields=['oneMade','oneSolid','oneStart','twoMade','twoShort','twoGood','twoOver','five50','five100','fiveShort'];
+
+document.querySelectorAll('.nav').forEach(b=>b.onclick=()=>go(b.dataset.page));
+function go(id){
+  document.querySelectorAll('.nav').forEach(b=>b.classList.toggle('active',b.dataset.page===id));
+  document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));
+  if(id==='history') renderHistory();
+}
+function count(id,d,max){
+  const e=document.getElementById(id);
+  const v=Math.max(0,Math.min(max,Number(e.textContent)+d));
+  e.textContent=v; localStorage.setItem('putt_count_'+id,v);
+}
+['routine','mirror','stroke'].forEach(id=>{
+  const v=localStorage.getItem('putt_count_'+id);
+  if(v!==null) document.getElementById(id).textContent=v;
+});
+function val(id,max){
+  const e=document.getElementById(id);
+  let n=Math.max(0,Math.min(max,Number(e.value)||0));
+  e.value=n; return n;
+}
+function pct(n,d){return Math.round(n/d*100)}
+function update(){
+  const om=val('oneMade',20), os=val('oneSolid',20), ost=val('oneStart',20);
+  oneRes.innerHTML=`カップイン <b>${pct(om,20)}%</b> ／ 緩まず <b>${pct(os,20)}%</b> ／ 出球 <b>${pct(ost,20)}%</b>`;
+  const tm=val('twoMade',20), tg=val('twoGood',20);
+  val('twoShort',20);val('twoOver',20);
+  twoRes.innerHTML=`カップイン <b>${pct(tm,20)}%</b> ／ 適正タッチ <b>${pct(tg,20)}%</b>`;
+  const f50=val('five50',10), f100=val('five100',10);
+  val('fiveShort',10);
+  fiveRes.innerHTML=`50cm以内 <b>${pct(f50,10)}%</b> ／ 1m以内 <b>${pct(f100,10)}%</b>`;
+}
+document.querySelectorAll('input[type=number]').forEach(e=>e.oninput=update); update();
+
+function getData(){
+  return {
+    date:new Date().toLocaleString('ja-JP'),
+    oneMade:val('oneMade',20), oneSolid:val('oneSolid',20), oneStart:val('oneStart',20),
+    twoMade:val('twoMade',20), twoShort:val('twoShort',20), twoGood:val('twoGood',20), twoOver:val('twoOver',20),
+    five50:val('five50',10), five100:val('five100',10), fiveShort:val('fiveShort',10),
+    chest:chest.value,cog:cog.value,pend:pend.value,decel:decel.value,
+    note:note.value.trim()
+  };
+}
+let latest=null;
+
+function makeCoach(d){
+  const comments=[];
+  const priorities=[];
+
+  const oneMadePct=pct(d.oneMade,20);
+  const oneSolidPct=pct(d.oneSolid,20);
+  const oneStartPct=pct(d.oneStart,20);
+  const twoGoodPct=pct(d.twoGood,20);
+  const five100Pct=pct(d.five100,10);
+
+  // Main diagnosis
+  let main='';
+  if(oneSolidPct>=85 && oneStartPct>=85 && twoGoodPct>=70 && five100Pct>=80){
+    main='かなり良い練習。今日は「再現性」が数字にも出ています。新しい動きを足すより、同じ感覚を固定する日です。';
+  } else if(oneSolidPct<70){
+    main='今日はカップイン数より「緩み」が最優先。ヘッドを当てにいかず、DWの重さを感じて最後までブランコを続けましょう。';
+  } else if(oneStartPct<70){
+    main='ストロークの出力より「出球」が課題。ヘッドを目で操作せず、胸郭→シャフト→ヘッドの順序をもう一度揃えるのが近道です。';
+  } else if(twoGoodPct<60 || five100Pct<70){
+    main='方向より縦距離に改善余地があります。振り幅を作りにいかず、同じテンポのまま重心の移動量で距離を変えてみましょう。';
+  } else {
+    main='全体として良い流れです。次は成功率を無理に追わず、「同じストロークを何球連続できるか」に進みましょう。';
+  }
+
+  // Specific feedback
+  if(oneMadePct>=90) comments.push(`1mは${oneMadePct}%。“入れる練習”から“同じ動きを繰り返す練習”へ進める水準です。`);
+  else if(oneMadePct<75) comments.push(`1mは${oneMadePct}%なので、次回も1mを最優先。結果より緩みなし・出球の2項目を先に整えましょう。`);
+
+  if(d.twoShort > d.twoOver+2) comments.push('2.4mはショート傾向。インパクトで足さず、バックストロークをほんの少し大きくして重さで運ぶ方が良さそうです。');
+  if(d.twoOver > d.twoShort+2) comments.push('2.4mはオーバー傾向。フォローを止めるのではなく、ストローク全体の振り幅を少し小さくして調整しましょう。');
+
+  if(d.fiveShort>=4) comments.push('5mはショートが多め。フォローで加速するより、テークバック側で必要なエネルギーを準備する意識が合いそうです。');
+  if(d.five100>=8) comments.push('5mの1m以内率は高水準。家練では十分実戦につながる内容です。');
+
+  const bad=[['胸郭',d.chest],['重心',d.cog],['ブランコ',d.pend],['緩みなし',d.decel]].filter(x=>x[1]!=='○');
+  if(bad.length){
+    priorities.push(`次回の感覚テーマは「${bad.slice(0,2).map(x=>x[0]).join('・')}」だけに絞る。`);
+  }else{
+    priorities.push('4項目すべて○。次回も新しい意識を増やさず、この感覚を固定する。');
+  }
+
+  if(oneSolidPct<80) priorities.push('1mを10球追加して「緩まず振れた球」を8球以上にする。');
+  else if(twoGoodPct<70) priorities.push('2.4mで適正タッチを14/20以上にする。');
+  else if(five100Pct<80) priorities.push('5mで1m以内を8/10以上にする。');
+  else priorities.push('最後に1mを5球連続成功で終える。');
+
+  return {main,comments,priorities};
+}
+
+function finishPractice(){
+  latest=getData();
+  const c=makeCoach(latest);
+  reviewBox.innerHTML=`
+    <h3>COACH COMMENT</h3>
+    <div class="mainmsg">${c.main}</div>
+    ${c.comments.length?`<ul>${c.comments.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}
+    <div class="result" style="margin-top:12px"><b>次回の重点</b><br>${c.priorities.map(x=>'・'+x).join('<br>')}</div>
+  `;
+  go('review');
+}
+function savePractice(){
+  if(!latest) latest=getData();
+  const c=makeCoach(latest);
+  latest.coach=c;
+  const all=JSON.parse(localStorage.getItem('putting_home_history')||'[]');
+  all.unshift(latest);
+  localStorage.setItem('putting_home_history',JSON.stringify(all.slice(0,100)));
+  alert('保存しました。');
+  renderHistory(); go('history');
+}
+function esc(s){return String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[m]))}
+function renderHistory(){
+  const all=JSON.parse(localStorage.getItem('putting_home_history')||'[]');
+  if(!all.length){historyList.innerHTML='<div class="card">まだ履歴はありません。</div>';return}
+  historyList.innerHTML=all.map(d=>`
+    <div class="history">
+      <b>${d.date}</b>
+      <div class="tiny" style="margin-top:6px">
+        1m <span class="score">${d.oneMade}/20</span> ｜ 緩まず ${d.oneSolid}/20 ｜ 出球 ${d.oneStart}/20<br>
+        2.4m ${d.twoMade}/20 ｜ 適正タッチ ${d.twoGood}/20<br>
+        5m 50cm以内 ${d.five50}/10 ｜ 1m以内 ${d.five100}/10
+      </div>
+      <div style="margin-top:7px">胸郭 ${d.chest}　重心 ${d.cog}　ブランコ ${d.pend}　緩み ${d.decel}</div>
+      ${d.coach?`<div class="result"><b>コメント：</b>${esc(d.coach.main)}</div>`:''}
+      ${d.note?`<div class="result">${esc(d.note)}</div>`:''}
+    </div>`).join('');
+}
+function clearHistory(){
+  if(confirm('履歴をすべて削除しますか？')){
+    localStorage.removeItem('putting_home_history');renderHistory();
+  }
+}
+</script>
+</body>
+</html>
